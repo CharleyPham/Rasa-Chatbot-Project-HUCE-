@@ -1,0 +1,9 @@
+# Bỏ qua các file đã yêu cầu
+*.bacpac
+*.docx
+__pycache__/
+
+# Các file mặc định của Rasa
+.rasa/
+models/
+.venv/

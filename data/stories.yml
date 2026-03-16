@@ -1,0 +1,23 @@
+version: "3.1"
+
+stories:
+  - story: Khách hỏi thông số hoặc yêu cầu so sánh
+    steps:
+      - intent: ask_hardware_info
+      - action: action_buy_specific_laptop
+
+  - story: Khách yêu cầu so sánh trực tiếp 2 máy
+    steps:
+      - intent: compare_laptops
+      - action: action_buy_specific_laptop
+
+  - story: Luồng tư vấn laptop hoàn chỉnh
+    steps:
+      - intent: ask_general_laptop
+      - action: utter_confirm_have_laptop
+      - intent: choose_laptop_type
+      - action: utter_ask_laptop_specs
+      - intent: inform_laptop_specs
+      - action: utter_ask_budget
+      - intent: inform_budget
+      - action: action_laptop_recommend

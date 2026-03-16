@@ -1,0 +1,345 @@
+version: "3.1"
+
+nlu:
+  - intent: greet
+    examples: |
+      - chào bạn
+      - xin chào
+      - hi shop
+      - hello
+      - lô shop
+
+  - intent: goodbye
+    examples: |
+      - tạm biệt
+      - bye shop
+      - cút đây
+      - nghỉ nhé
+
+  - intent: ask_location
+    examples: |
+      - địa chỉ cửa hàng ở đâu
+      - shop ở chỗ nào thế
+      - cho mình xin địa chỉ shop
+      - cửa hàng mình ở đâu Hà Nội bạn nhỉ
+      - 55 giải phóng ở đâu vậy
+      - qua đâu xem máy trực tiếp được
+
+  - intent: ask_hardware_info
+    examples: |
+      - con [Apple MacBook Pro](laptop_name) cấu hình thế nào
+      - [Dell XPS 13](laptop_name) dùng chip gì
+      - màn hình [Acer Nitro 5](laptop_name) bao nhiêu inch
+      - ram con [HP Victus](laptop_name) là bao nhiêu
+      - cho xem thông số [Asus ROG Strix](laptop_name)
+      - [Dell Inspiron 3567](laptop_name) màn hình mấy inch
+      - xem cấu hình [Lenovo Yoga 11e](laptop_name)
+      - con [Lenovo Yoga](laptop_name) dùng chip gì
+      - [Lenovo Yoga 11e](laptop_name) màn hình bao nhiêu inch
+      - [HP EliteBook 840](laptop_name) dùng ram gì
+      - thông số kỹ thuật của [MSI GS73VR Stealth](laptop_name)
+
+  - intent: compare_laptops
+    examples: |
+      - so sánh [Apple Macbook Air](laptop_name) và [Dell XPS 13](laptop_name)
+      - [Acer Nitro 5](laptop_name) với [Asus TUF Gaming](laptop_name) con nào mạnh hơn
+      - cấu hình [MSI GF63](laptop_name) khác gì [Acer Aspire 7](laptop_name)
+      - so sánh hiệu năng [Lenovo ThinkPad T470](laptop_name) và [Dell Latitude 5480](laptop_name)
+      - giữa [HP EliteBook 840](laptop_name) và [Lenovo Yoga 11e](laptop_name) nên mua con nào
+      - [Dell XPS 15](laptop_name) so với [Apple MacBook Pro](laptop_name)
+# Đạt
+  - intent: buy_specific_laptop
+    examples: |
+      - cho tôi lấy máy [acer nitro 5](laptop_name) đi
+      - mình muốn mua con [macbook air m1](laptop_name)
+      - báo giá cho mình con [Dell XPS 13](laptop_name) với
+      - shop có [Asus TUF Gaming](laptop_name) không
+      - lấy cho mình chiếc [Lenovo Legion 5](laptop_name)
+      - xem giá con [HP Victus](laptop_name)
+      - đặt hàng [MSI GF63](laptop_name) nhé
+      - tôi thích con [macbook pro](laptop_name)
+
+  - intent: ask_general_laptop
+    examples: |
+      - Có laptop nào tốt không
+      - Mình muốn mua máy tính
+      - Tư vấn giúp mình laptop với
+      - Cho mình hỏi nên mua laptop nào
+      - Laptop nào đang ổn vậy bạn
+
+
+  - intent: choose_laptop_type
+    examples: |
+      - tôi mua laptop [gaming](use_for)
+      - [gaming](use_for)
+      - [văn phòng](use_for)
+      - [đồ họa](use_for)
+
+  - intent: inform_laptop_specs
+    examples: |
+      - ram [8gb](ram)
+      - ram tầm [8gb](ram)
+      - ram khoảng [16gb](ram)
+      - cần ram [16gb](ram)
+      - màn [15.6](screen_size) inch
+      - màn hình [15.6](screen_size)
+      - màn [14](screen_size)
+      - màn hình [14](screen_size) inch
+      - hãng [acer](query_brand)
+      - ưu tiên hãng [acer](query_brand)
+      - thích hãng [asus](query_brand)
+      - máy [dell](query_brand)
+
+  - intent: inform_budget
+    examples: |
+      - [20 triệu](budget)
+      - tầm [15 triệu](budget)
+      - dưới [25 triệu](budget)
+
+  - intent: ask_laptop_recommend
+    examples: |
+      - mua laptop [asus](query_brand)
+      - mua laptop hãng [acer](query_brand)
+      - mua laptop hãng [dell](query_brand)
+      - cần laptop [lenovo](query_brand)
+      - tư vấn laptop hãng [hp](query_brand)
+      - mua laptop của [asus](query_brand)
+      - mua laptop [apple](query_brand)
+      - mua laptop ram [8gb](ram)
+      - cần laptop ram [16gb](ram)
+      - laptop [8gb](ram)
+      - laptop [16gb](ram)
+      - mua máy ram [32gb](ram)
+      - mua laptop màn [14](screen_size) inch
+      - mua laptop màn [15.6](screen_size) inch
+      - laptop màn [13.3](screen_size) inch
+      - cần laptop màn [17.3](screen_size)
+      - mua laptop dưới [20 triệu](budget)
+      - mua laptop tầm [15 triệu](budget)
+      - mua laptop khoảng [25 triệu](budget)
+      - mua laptop từ [10 đến 20 triệu](budget)
+      - mua laptop giá [30 triệu](budget)
+      - mua laptop dưới [15tr](budget)
+      - mua laptop dưới [20 củ](budget)
+      - mua laptop [asus](query_brand) ram [8gb](ram)
+      - mua laptop [acer](query_brand) ram [16gb](ram)
+      - laptop [dell](query_brand) [8gb](ram)
+      - laptop [lenovo](query_brand) ram [16gb](ram)
+      - mua laptop [asus](query_brand) màn [15.6](screen_size) inch
+      - laptop [acer](query_brand) màn [14](screen_size) inch
+      - cần laptop [dell](query_brand) màn [15.6](screen_size)
+      - mua laptop ram [8gb](ram) màn [15.6](screen_size) inch
+      - laptop ram [16gb](ram) màn [14](screen_size)
+      - cần laptop [8gb](ram) màn [14](screen_size)
+      - mua laptop ram [8gb](ram) dưới [20 triệu](budget)
+      - cần laptop [16gb](ram) giá [25 triệu](budget)
+      - laptop ram [8gb](ram) tầm [15 triệu](budget)
+      - mua laptop [asus](query_brand) dưới [20 triệu](budget)
+      - mua laptop [acer](query_brand) giá [15 triệu](budget)
+      - cần laptop [dell](query_brand) khoảng [25 triệu](budget)
+      - mua laptop màn [15.6](screen_size) inch dưới [20 triệu](budget)
+      - laptop màn [14](screen_size) inch tầm [18 triệu](budget)
+      - mua laptop [asus](query_brand) ram [8gb](ram) màn [15.6](screen_size) inch
+      - laptop [acer](query_brand) [16gb](ram) màn [14](screen_size)
+      - cần laptop [dell](query_brand) ram [8gb](ram) màn [15.6](screen_size)
+      - mua laptop [asus](query_brand) ram [8gb](ram) dưới [20 triệu](budget)
+      - laptop [acer](query_brand) [16gb](ram) giá [25 triệu](budget)
+      - mua laptop ram [8gb](ram) màn [15.6](screen_size) inch dưới [20 triệu](budget)
+      - laptop [16gb](ram) màn [14](screen_size) giá [25 triệu](budget)
+      - mua laptop [asus](query_brand) ram [8gb](ram) màn [15.6](screen_size) inch dưới [20 triệu](budget)
+      - cần laptop [acer](query_brand) [16gb](ram) màn [14](screen_size) giá [25 triệu](budget)
+      - mua laptop [dell](query_brand) ram [8gb](ram) màn [15.6](screen_size) khoảng [20 triệu](budget)
+      - mình cần laptop [asus](query_brand) màn [15.6](screen_size) inch
+      - tư vấn giúp mình laptop ram [8gb](ram) dưới [20 triệu](budget)
+      - có laptop nào [16gb](ram) màn [14](screen_size) không
+      - mình muốn mua laptop [acer](query_brand) giá rẻ dưới [15 triệu](budget)
+      - mua laptop [gaming](use_for)
+      - cần laptop chơi [game](use_for)
+      - mua laptop [ultrabook](use_for)
+      - laptop [mỏng nhẹ](use_for)
+      - mua laptop [văn phòng](use_for)
+      - laptop [2 in 1](use_for)
+      - mua laptop [xoay gập](use_for)
+      - laptop [cảm ứng](use_for)
+      - mua laptop [gaming](use_for) [asus](query_brand)
+      - laptop [gaming](use_for) ram [16gb](ram)
+      - laptop [ultrabook](use_for) mỏng nhẹ dưới [25 triệu](budget)
+      - mua laptop [2 in 1](use_for) màn [14](screen_size)
+      - cần laptop [gaming](use_for) màn [15.6](screen_size) giá [25 triệu](budget)
+
+# Đăng
+  - intent: thanks
+    examples: |
+      - thanks
+      - cảm ơn
+      - thank you
+      - ok cảm ơn nhé
+
+  - intent: ask_discount
+    examples: |
+      - có giảm giá không shop
+      - bớt chút lộc lá đi
+      - giá này có fix không
+      - đang có khuyến mãi gì hot không
+      - sinh viên có được giảm không
+
+  - intent: ask_installment
+    examples: |
+      - có trả góp không
+      - mua trả góp lãi suất thế nào
+      - hỗ trợ trả góp 0% không
+      - thủ tục trả góp cần gì
+
+  - intent: ask_guarantee
+    examples: |
+      - hàng chính hãng hay xách tay
+      - có phải hàng new 100% không
+      - bảo hành bao lâu
+      - máy lỗi có được đổi không
+
+  - intent: ask_shipping
+    examples: |
+      - có ship hàng không
+      - ship cod không bạn
+      - bao lâu nhận được hàng
+      - phí ship về tỉnh bao nhiêu
+
+  - intent: ask_origin
+    examples: |
+      - hàng này xuất xứ ở đâu?
+      - máy chính hãng hay xách tay?
+
+  - intent: ask_health
+    examples: |
+      - ăn cơm chưa?
+      - bot ăn gì chưa?
+      - khỏe không con bot?
+      - đcm m ăn cơm chưa?
+
+  - intent: ask_return_policy
+    examples: |
+      - lỗi thì có được đổi trả không?
+      - chính sách đổi trả như nào?
+
+  - intent: ask_payment_methods
+    examples: |
+      - thanh toán bằng gì?
+      - có quẹt thẻ không?
+      - có chuyển khoản không?
+
+  - intent: ask_windows_license
+    examples: |
+      - máy có sẵn win không?
+      - có cài sẵn office không?
+
+  - intent: ask_gift_set
+    examples: |
+      - mua máy được tặng gì?
+      - quà tặng kèm là gì?
+
+  - intent: ask_used_laptop
+    examples: |
+      - shop có bán máy cũ không?
+      - có máy 99% không?
+
+  - intent: ask_upgrade_ram
+    examples: |
+      - có nâng cấp ram được không?
+      - shop có hỗ trợ lắp thêm ssd không?
+
+  - intent: ask_opening_hours
+    examples: |
+      - shop mở cửa lúc mấy giờ?
+      - mấy giờ đóng cửa?
+
+  - intent: ask_trade_in
+    examples: |
+      - có thu cũ đổi mới không?
+      - mình có máy cũ muốn đổi máy mới
+
+  - intent: ask_vat_invoice
+    examples: |
+      - có xuất hóa đơn đỏ không?
+      - giá có bao gồm VAT chưa?
+
+  - intent: ask_shipping_cost
+    examples: |
+      - phí ship bao nhiêu?
+      - có freeship không?
+
+  - intent: ask_tech_support
+    examples: |
+      - máy hỏng phần mềm có hỗ trợ từ xa không?
+      - có cài hộ em ultraview không?
+
+  - intent: ask_cleaning_service
+    examples: |
+      - shop có vệ sinh máy không?
+      - mua máy có được vệ sinh miễn phí không?
+
+  - intent: ask_identity
+    examples: |
+      - mày tên là gì?
+      - tên của bạn là gì?
+
+  - intent: ask_bot_purpose
+    examples: |
+      - bạn làm được những gì?
+      - mày giúp gì được cho tao?
+
+  - intent: ask_check_before_pay
+    examples: |
+      - có được kiểm tra hàng trước khi trả tiền không?
+      - ship đến có được mở máy xem không?
+
+  - intent: ask_battery_warranty
+    examples: |
+      - pin được bảo hành bao lâu?
+      - chai pin có được đổi pin mới không?
+
+  - intent: ask_free_software
+    examples: |
+      - shop có cài hộ phần mềm không?
+      - cài giúp mình photoshop với autocad nhé
+
+  - intent: ask_student_promo
+    examples: |
+      - sinh viên có được giảm giá không?
+      - mình có thẻ sinh viên có ưu đãi gì không?
+
+  - intent: ask_installment_paperwork
+    examples: |
+      - trả góp cần giấy tờ gì?
+      - có cần căn cước công dân để trả góp không?
+
+  - intent: ask_machine_condition
+    examples: |
+      - máy có còn nguyên seal không?
+      - hàng mới 100% hay hàng trưng bày?
+
+  - intent: ask_shipping_time
+    examples: |
+      - bao lâu thì mình nhận được máy?
+      - ship về tỉnh mất mấy ngày?
+
+  - intent: ask_stock_at_store
+    examples: |
+      - máy có sẵn ở cửa hàng không?
+      - qua shop xem máy luôn được không?
+
+  - intent: ask_hotline
+    examples: |
+      - số điện thoại liên hệ là gì?
+      - cho mình xin số hotline kỹ thuật
+
+  - intent: ask_after_sales
+    examples: |
+      - mua xong có quà tặng gì thêm không?
+      - chính sách hậu mãi cho khách cũ như nào?
+
+  - intent: ask_warranty
+    examples: |
+      - bảo hành như thế nào?
+      - máy được bảo hành bao lâu?
+      - chế độ bảo hành ra sao?
+      - có bảo hành không bạn?

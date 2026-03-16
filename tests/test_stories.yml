@@ -1,0 +1,86 @@
+version: "3.1"
+
+stories:
+
+- story: Kiểm tra luồng cơ bản (Happy Path)
+  steps:
+  - user: |
+      xin chào
+    intent: greet
+  - action: utter_greet
+  - user: |
+      mình muốn mua máy tính
+    intent: buy_laptop
+  - action: action_utter_help_message
+  - user: |
+      mình dùng để chơi game
+    intent: laptop_use
+  - action: utter_laptop_budget_ask
+  - user: |
+      tầm 25 triệu
+    intent: laptop_budget
+  - action: action_laptop_recommend
+
+- story: [THÔNG MINH 1] Kiểm tra xử lý tiếng lóng và gộp thông tin
+  steps:
+  - user: |
+      tư vấn máy thiết kế đồ họa tầm 30 củ
+    intent: buy_laptop
+  - action: action_laptop_recommend
+
+- story: [THÔNG MINH 2] Kiểm tra hỏi máy sai chính tả / gõ tắt
+  steps:
+  - user: |
+      con mác búc e giá bao nhiêu
+    intent: buy_specific_laptop
+  - action: action_buy_specific_laptop
+
+- story: [THÔNG MINH 3] Kiểm tra ngắt quãng hội thoại (Interruption)
+  steps:
+  - user: |
+      mình cần tìm một con laptop
+    intent: buy_laptop
+  - action: action_utter_help_message
+  - user: |
+      dùng để văn phòng
+    intent: laptop_use
+  - action: utter_laptop_budget_ask
+  # Khách hỏi ngang
+  - user: |
+      nhưng máy được bảo hành bao lâu vậy shop?
+    intent: ask_guarantee
+  - action: utter_guarantee
+  - action: utter_laptop_budget_ask
+  # Khách trả lời tiếp ngân sách
+  - user: |
+      tầm 15 chẹo đổ lại
+    intent: laptop_budget
+  - action: action_laptop_recommend
+
+- story: Kiểm tra hỏi về trả góp (FAQ Rule)
+  steps:
+  - user: |
+      có hỗ trợ trả góp không shop
+    intent: ask_installment
+  - action: utter_installment
+
+- story: Kiểm tra hỏi về địa chỉ shop
+  steps:
+  - user: |
+      cửa hàng mình ở đâu vậy
+    intent: ask_location
+  - action: utter_location
+
+- story: Kiểm tra kịch bản khách hỏi hãng máy
+  steps:
+  - user: |
+      bên mình có máy dell không
+    intent: inform_laptop
+  - action: action_get_available_brand
+
+- story: Kiểm tra xử lý khi bot không hiểu (Fallback)
+  steps:
+  - user: |
+      nấu cơm giúp mình với
+    intent: nlu_fallback
+  - action: utter_please_rephrase

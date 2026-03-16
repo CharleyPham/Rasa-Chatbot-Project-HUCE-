@@ -1,0 +1,216 @@
+version: "3.1"
+
+rules:
+  - rule: Trả lời địa chỉ cửa hàng
+    steps:
+      - intent: ask_location
+      - action: utter_location
+
+  - rule: Chào hỏi
+    steps:
+      - intent: greet
+      - action: utter_greet
+
+  - rule: Tạm biệt
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - rule: Mua máy cụ thể
+    steps:
+      - intent: buy_specific_laptop
+      - action: action_buy_specific_laptop
+
+  - rule: Tu van laptop day du thong tin
+    steps:
+      - intent: ask_laptop_recommend
+      - action: action_laptop_recommend
+
+  - rule: sau khi user cung cấp cấu hình thì hỏi ngân sách
+    steps:
+      - intent: inform_laptop_specs
+      - action: utter_ask_budget
+
+
+  - rule: sau khi user cung cấp ngân sách thì tư vấn laptop
+    steps:
+      - intent: inform_budget
+      - action: action_laptop_recommend
+
+  # --- NHÓM QUY TẮC BÁN HÀNG & TƯ VẤN ---
+  - rule: Hỏi giảm giá
+    steps:
+      - intent: ask_discount
+      - action: utter_discount
+
+  - rule: Hỏi trả góp
+    steps:
+      - intent: ask_installment
+      - action: utter_installment
+
+  - rule: Hỏi bảo hành chung
+    steps:
+      - intent: ask_guarantee
+      - action: utter_guarantee
+
+  - rule: Hỏi ship hàng
+    steps:
+      - intent: ask_shipping
+      - action: utter_shipping_and_delivery
+
+  - rule: Trả lời khi bị chửi hoặc hỏi thăm
+    steps:
+      - intent: ask_health
+      - action: utter_ask_health
+
+  - rule: Đổi trả
+    steps:
+      - intent: ask_return_policy
+      - action: utter_return_policy
+
+  - rule: Thanh toán
+    steps:
+      - intent: ask_payment_methods
+      - action: utter_payment_methods
+
+  - rule: Bản quyền Win
+    steps:
+      - intent: ask_windows_license
+      - action: utter_windows_license
+
+  - rule: Quà tặng
+    steps:
+      - intent: ask_gift_set
+      - action: utter_gift_set
+
+  - rule: Máy cũ
+    steps:
+      - intent: ask_used_laptop
+      - action: utter_used_laptop
+
+  - rule: Nâng cấp
+    steps:
+      - intent: ask_upgrade_ram
+      - action: utter_upgrade_ram
+
+  - rule: Giờ mở cửa
+    steps:
+      - intent: ask_opening_hours
+      - action: utter_opening_hours
+
+  - rule: Thu cũ đổi mới
+    steps:
+      - intent: ask_trade_in
+      - action: utter_trade_in
+
+  - rule: Hóa đơn đỏ
+    steps:
+      - intent: ask_vat_invoice
+      - action: utter_vat_invoice
+
+  - rule: Phí ship
+    steps:
+      - intent: ask_shipping_cost
+      - action: utter_shipping_cost
+
+  - rule: Hỗ trợ kỹ thuật
+    steps:
+      - intent: ask_tech_support
+      - action: utter_tech_support
+
+  - rule: Vệ sinh máy
+    steps:
+      - intent: ask_cleaning_service
+      - action: utter_cleaning_service
+
+  - rule: Tên bot
+    steps:
+      - intent: ask_identity
+      - action: utter_identity
+
+  - rule: Chức năng bot
+    steps:
+      - intent: ask_bot_purpose
+      - action: utter_bot_purpose
+
+  - rule: Kiểm tra hàng trước khi thanh toán
+    steps:
+      - intent: ask_check_before_pay
+      - action: utter_check_before_pay
+
+  - rule: Bảo hành pin
+    steps:
+      - intent: ask_battery_warranty
+      - action: utter_battery_warranty
+
+  - rule: Cài phần mềm miễn phí
+    steps:
+      - intent: ask_free_software
+      - action: utter_free_software
+
+  - rule: Ưu đãi sinh viên
+    steps:
+      - intent: ask_student_promo
+      - action: utter_student_promo
+
+  - rule: Thủ tục trả góp
+    steps:
+      - intent: ask_installment_paperwork
+      - action: utter_installment_paperwork
+
+  - rule: Tình trạng máy New 100%
+    steps:
+      - intent: ask_machine_condition
+      - action: utter_machine_condition
+
+  - rule: Thời gian giao hàng
+    steps:
+      - intent: ask_shipping_time
+      - action: utter_shipping_time
+
+  - rule: Kiểm tra sẵn hàng
+    steps:
+      - intent: ask_stock_at_store
+      - action: utter_stock_at_store
+
+  - rule: Hotline liên hệ
+    steps:
+      - intent: ask_hotline
+      - action: utter_hotline
+
+  - rule: Chính sách hậu mãi
+    steps:
+      - intent: ask_after_sales
+      - action: utter_after_sales
+
+  - rule: Bảo hành máy
+    steps:
+      - intent: ask_warranty
+      - action: utter_warranty
+
+  - rule: Cảm ơn
+    steps:
+        - intent: thanks
+        - action: utter_thanks
+
+  - rule: So sánh máy (Mọi lúc)
+    steps:
+        - intent: compare_laptops
+        - action: action_buy_specific_laptop
+
+  - rule: Hỏi cấu hình máy cụ thể (Mọi lúc)
+    steps:
+        - intent: ask_hardware_info
+        - action: action_buy_specific_laptop
+
+  - rule: Luôn bắt đầu tư vấn khi khách yêu cầu (Tránh bị kẹt story)
+    steps:
+        - intent: ask_general_laptop
+        - action: utter_confirm_have_laptop
+
+  - rule: Sau khi khách chọn loại máy thì hỏi cấu hình
+    steps:
+          - intent: choose_laptop_type
+          - action: utter_ask_laptop_specs
+
+

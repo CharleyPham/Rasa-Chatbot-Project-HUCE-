@@ -1,0 +1,230 @@
+version: "3.1"
+
+intents:
+  - greet
+  - ask_warranty
+  - thanks
+  - goodbye
+  - ask_identity
+  - ask_bot_purpose
+  - ask_health
+  - out_of_scope
+  - ask_general_laptop
+  - ask_laptop_recommend
+  - choose_laptop_type
+  - inform_laptop_specs
+  - inform_budget
+  - buy_specific_laptop
+  - ask_hardware_info
+  - compare_laptops
+  - ask_location
+  - ask_opening_hours
+  - ask_hotline
+  - ask_discount
+  - ask_installment
+  - ask_installment_paperwork
+  - ask_guarantee
+  - ask_battery_warranty
+  - ask_return_policy
+  - ask_machine_condition
+  - ask_used_laptop
+  - ask_payment_methods
+  - ask_vat_invoice
+  - ask_shipping
+  - ask_shipping_cost
+  - ask_shipping_time
+  - ask_check_before_pay
+  - ask_upgrade_ram
+  - ask_windows_license
+  - ask_free_software
+  - ask_tech_support
+  - ask_cleaning_service
+  - ask_trade_in
+  - ask_gift_set
+  - ask_student_promo
+  - ask_after_sales
+  - ask_stock_at_store
+
+entities:
+  - use_for
+  - budget
+  - query_brand
+  - laptop_name
+  - ram
+  - screen_size
+
+slots:
+  laptop_name:
+    type: list
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: laptop_name
+  laptop_use:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: use_for
+  laptop_budget:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: budget
+  ram:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: ram
+  screen_size:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: screen_size
+  query_brand:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: query_brand
+
+responses:
+  utter_ask_health:
+    - text: "Cảm ơn bác đã hỏi thăm! Em là bot nên chỉ 'ăn' điện với 'uống' dữ liệu thôi, nhưng hiện tại em đang rất sung sức để hỗ trợ bác đây! 💪"
+    - text: "Em chưa ăn cơm nhưng em no kiến thức laptop rồi, bác cần em check máy gì không? 😄"
+
+  utter_warranty:
+    - text: "Bác yên tâm tuyệt đối ạ! Tất cả laptop bên em đều được **bảo hành chính hãng 12 tháng**, lỗi 1 đổi 1 trong 30 ngày đầu và hỗ trợ phần mềm trọn đời. 🛡️"
+
+  utter_return_policy:
+    - text: "Bên em hỗ trợ 1 đổi 1 trong 30 ngày đầu nếu có lỗi phần cứng từ nhà sản xuất ạ."
+
+  utter_payment_methods:
+    - text: "Bác có thể thanh toán tiền mặt, chuyển khoản, quẹt thẻ hoặc trả góp qua thẻ tín dụng đều được ạ."
+
+  utter_windows_license:
+    - text: "Đa số các máy đều cài sẵn Windows bản quyền. Em sẽ hỗ trợ cài thêm Office và các app cơ bản miễn phí ạ."
+
+  utter_gift_set:
+    - text: "Mua máy bác được tặng kèm Combo: Balo chống sốc, chuột không dây và lót chuột xịn xò nhé!"
+
+  utter_used_laptop:
+    - text: "Hiện tại shop em tập trung bán máy New 100% Fullbox để đảm bảo chất lượng tốt nhất cho khách ạ."
+
+  utter_upgrade_ram:
+    - text: "Dạ có ạ! Shop hỗ trợ nâng cấp RAM và SSD giá gốc ngay tại lúc mua máy bác nhé."
+
+  utter_opening_hours:
+    - text: "Shop em mở cửa từ 8:00 sáng đến 21:00 tối tất cả các ngày trong tuần ạ."
+
+  utter_trade_in:
+    - text: "Có bác ơi! Bên em có chương trình Thu cũ đổi mới, trợ giá lên tới 2 triệu đồng đó ạ."
+
+  utter_vat_invoice:
+    - text: "Giá niêm yết đã bao gồm VAT. Nếu bác là doanh nghiệp bên em sẽ hỗ trợ xuất hóa đơn đỏ ạ."
+
+  utter_shipping_cost:
+    - text: "Bên em miễn phí giao hàng toàn quốc cho mọi đơn hàng laptop bác nhé!"
+
+  utter_tech_support:
+    - text: "Cần hỗ trợ phần mềm, bác cứ nhắn em qua Ultraview hoặc Teamview, kỹ thuật bên em xử lý 24/7 ạ."
+
+  utter_cleaning_service:
+    - text: "Bác mua máy bên em sẽ được miễn phí vệ sinh và tra keo tản nhiệt định kỳ trọn đời máy ạ!"
+
+  utter_identity:
+    - text: "Em là Trợ lý ảo của Laptop GenZ, cứ gọi em là 'Bot dz khoai to m6 a zai nhé' cũng được ạ! 😎"
+
+  utter_bot_purpose:
+    - text: "Em có thể giúp bác tìm máy theo giá, theo nhu cầu, check kho hàng và giải đáp mọi thắc mắc về chính sách của shop ạ."
+
+  utter_greet:
+    - text: "Xin chào! Chào mừng bạn đến với Laptop GenZ. Mình có thể giúp gì cho bạn hôm nay? 🤖"
+    - text: "Hế lô! Rất vui được gặp bạn. Bạn đang tìm máy để học tập, làm việc hay chơi game?"
+
+  utter_check_before_pay:
+    - text: "Dạ chắc chắn rồi bác! Bác được kiểm tra ngoại hình, bật máy test cấu hình thoải mái trước khi thanh toán nhé. 🆗"
+
+  utter_battery_warranty:
+    - text: "Riêng về Pin, bên em bảo hành 06 tháng (lỗi 1 đổi 1). Nếu pin chai quá 20% trong thời gian bảo hành, bên em thay mới luôn ạ! 🔋"
+
+  utter_free_software:
+    - text: "Bên em hỗ trợ cài đặt miễn phí trọn đời tất cả phần mềm: Office, Adobe, Autocad và các game phổ biến bác nha! 👨‍💻"
+
+  utter_student_promo:
+    - text: "Ưu đãi riêng cho các bạn sinh viên: Giảm trực tiếp 300k vào giá máy hoặc tặng thêm túi chống sốc cao cấp ạ. Nhớ mang theo thẻ sinh viên bác nhé! 🎓"
+
+  utter_installment_paperwork:
+    - text: "Trả góp cực đơn giản bác ạ! Bác chỉ cần Căn cước công dân gắn chip, xét duyệt chỉ 15 phút là mang máy về luôn. 💳"
+
+  utter_machine_condition:
+    - text: "Hàng bên em cam kết New 100% Nguyên Seal, bác tự tay bóc hộp (unbox) luôn cho nó sướng ạ! 📦"
+
+  utter_shipping_time:
+    - text: "Nội thành Hà Nội em ship hỏa tốc trong 2h. Ở tỉnh thì tầm 2-3 ngày là hàng về tận tay bác ạ. 🚚"
+
+  utter_stock_at_store:
+    - text: "Máy bác hỏi đang sẵn hàng tại kho. Bác cứ ghé shop trải nghiệm, ưng thì lấy không mua cũng không sao, em vẫn tiếp đón nhiệt tình! 😄"
+
+  utter_hotline:
+    - text: "Bác lưu số hotline của bên em nhé: 0988.xxx.xxx (Bán hàng) hoặc 0966.xxx.xxx (Hỗ trợ kỹ thuật) ạ. 📞"
+
+  utter_after_sales:
+    - text: "Khách hàng cũ bên em sẽ được tặng Voucher 500k cho lần mua tiếp theo và giảm giá 50% khi mua phụ kiện ạ! ❤️"
+
+  utter_goodbye:
+    - text: "Tạm biệt nhé! Hẹn gặp lại bạn sớm."
+
+  utter_laptop_use:
+    - text: "OK, mình đã ghi nhận nhu cầu mua máy để {laptop_use} của bạn."
+
+  utter_brand_availability_and_stock:
+    - text: "Dạ, hiện tại kho bên em đang sẵn hàng các mẫu của hãng {query_brand} ạ."
+
+  utter_shipping_and_delivery:
+    - text: "Bên mình Freeship nội thành nhé! Ngoại thành thì 2-3 ngày là nhận được hàng ạ. 🚚"
+
+  utter_discount:
+    - text: "Dạ giá này bên em để sát sàn rồi ạ, nhưng em tặng kèm Balo + Chuột không dây nha! 🎁"
+    - text: "Hiện tại bên em đang có chương trình Flash Sale, giá này là tốt nhất thị trường rồi đó ạ."
+
+  utter_installment:
+    - text: "Bên em hỗ trợ trả góp 0% qua thẻ tín dụng ạ. Thủ tục nhanh gọn lắm!"
+
+  utter_guarantee:
+    - text: "Yên tâm tuyệt đối ạ! Hàng Fullbox Nguyên Seal, bảo hành chính hãng 12 tháng."
+    - text: "Hàng mới đét như bro ơi"
+
+  utter_location:
+    - text: "📍 Địa chỉ cửa hàng mình tại: **55 Giải Phóng, Hai Bà Trưng, Hà Nội**. Mời bạn ghé qua xem máy trực tiếp ạ!"
+
+  utter_confirm_have_laptop:
+    - text: "Dạ bên em có laptop ạ 👍 Bác muốn mua laptop **gaming** hay **văn phòng**?"
+
+  utter_ask_laptop_specs:
+    - text: |
+        Dạ bác quan tâm thêm giúp em:
+        - RAM bao nhiêu GB?
+        - Màn hình bao nhiêu inch?
+        - Ưu tiên hãng nào (Asus, Acer, Dell...)?
+
+  utter_ask_budget:
+    - text: "Dạ ngân sách của bác khoảng bao nhiêu để em lọc máy chuẩn nhất ạ?"
+
+  utter_thanks:
+    - text: "Không có chi, rất vui được hỗ trợ bạn. ❤️"
+
+
+
+actions:
+  - action_laptop_recommend
+  - action_buy_specific_laptop
+  - action_utter_help_message
+  - action_get_available_brand
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
